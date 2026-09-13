@@ -328,57 +328,6 @@ function initNavbarObserver() {
   sections.forEach(section => observer.observe(section));
 }
 
-/* ==========================================================================
-   Custom Cursor Motion Handler
-   ========================================================================== */
-function initCustomCursor() {
-  const cursor = document.getElementById("custom-cursor");
-  const dot = document.getElementById("custom-cursor-dot");
-  if (!cursor || !dot) return;
-
-  let mouseX = 0;
-  let mouseY = 0;
-  let cursorX = 0;
-  let cursorY = 0;
-
-  window.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    // Position dot immediately
-    dot.style.left = `${mouseX}px`;
-    dot.style.top = `${mouseY}px`;
-  }, { passive: true });
-
-  // Smooth interpolation for the outer ring
-  function animateRing() {
-    const dx = mouseX - cursorX;
-    const dy = mouseY - cursorY;
-    
-    cursorX += dx * 0.15;
-    cursorY += dy * 0.15;
-    
-    cursor.style.left = `${cursorX}px`;
-    cursor.style.top = `${cursorY}px`;
-    
-    requestAnimationFrame(animateRing);
-  }
-  animateRing();
-
-  // Highlight cursor on hoverable triggers
-  const interactiveTargets = document.querySelectorAll(
-    "a, button, .project-card, .accordion-header, input, textarea, select, .tab-trigger, .filter-btn"
-  );
-  
-  interactiveTargets.forEach(target => {
-    target.addEventListener("mouseenter", () => {
-      cursor.classList.add("hovered");
-    });
-    target.addEventListener("mouseleave", () => {
-      cursor.classList.remove("hovered");
-    });
-  });
-}
 
 /* ==========================================================================
    Case Study Modal Logic
@@ -617,7 +566,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectFilters();
   initExperienceAccordion();
   initNavbarObserver();
-  initCustomCursor();
   initCaseStudyModal();
   initContactForm();
   init3DTiltHover();
